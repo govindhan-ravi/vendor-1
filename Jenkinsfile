@@ -8,8 +8,8 @@ pipeline {
     environment {
         // Docker Hub
         DOCKERHUB_CREDENTIALS = 'dockerhub-credentials'
-        FRONTEND_IMAGE = 'your-dockerhub-username/vendor-frontend'
-        BACKEND_IMAGE = 'your-dockerhub-username/vendor-backend'
+        FRONTEND_IMAGE = 'govindhan1234/vendor-frontend'
+        BACKEND_IMAGE = 'govindhan1234/vendor-backend'
         IMAGE_TAG = "${BUILD_NUMBER}"
 
         // Helm
@@ -228,8 +228,8 @@ pipeline {
         always {
             script {
                 try {
-                    archiveArtifacts artifacts: '**/test-results/**', allowEmptyArchive: true
-                    junit '**/test-results/**/*.xml', allowEmptyResults: true
+                    archiveArtifacts(artifacts: '**/test-results/**', allowEmptyArchive: true)
+                    junit(testResults: '**/test-results/**/*.xml', allowEmptyResults: true)
                 } catch (Exception e) {
                     echo "Artifact archiving failed: ${e.message}"
                 }
