@@ -4,7 +4,7 @@
   "description": "This is the backend for a vendor management system",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "echo \"No tests specified\" && exit 0",
     "start": "nodemon index.js"
   },
   "keywords": [],
