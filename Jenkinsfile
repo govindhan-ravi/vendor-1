@@ -240,13 +240,14 @@ pipeline {
         success {
             script {
                 try {
-                    sh '''
-                        curl -X POST -H 'Content-type: application/json' \
-                        --data '{"text":"✅ Build #'${BUILD_NUMBER}' deployed successfully"}' \
-                        ${SLACK_WEBHOOK}
-                    '''
+                    mail (
+                        to: 'govindhanramya666@gmail.com',
+                        subject: "✅ SUCCESS: Build #${BUILD_NUMBER} - ${env.JOB_NAME}",
+                        body: "Build #${BUILD_NUMBER} was successful. 👍\nCheck results at: ${env.BUILD_URL}"
+                    )
+                    sh "curl -X POST -H 'Content-type: application/json' --data '{\"text\":\"✅ Build #${BUILD_NUMBER} deployed successfully\"}' ${SLACK_WEBHOOK}"
                 } catch (Exception e) {
-                    echo "Slack notification failed"
+                    echo "Notification failed: ${e.message}"
                 }
             }
         }
@@ -254,13 +255,14 @@ pipeline {
         failure {
             script {
                 try {
-                    sh '''
-                        curl -X POST -H 'Content-type: application/json' \
-                        --data '{"text":"❌ Build #'${BUILD_NUMBER}' failed"}' \
-                        ${SLACK_WEBHOOK}
-                    '''
+                    mail (
+                        to: 'govindhanramya666@gmail.com',
+                        subject: "❌ FAILURE: Build #${BUILD_NUMBER} - ${env.JOB_NAME}",
+                        body: "Build #${BUILD_NUMBER} failed. ❌\nCheck console output at: ${env.BUILD_URL}"
+                    )
+                    sh "curl -X POST -H 'Content-type: application/json' --data '{\"text\":\"❌ Build #${BUILD_NUMBER} failed\"}' ${SLACK_WEBHOOK}"
                 } catch (Exception e) {
-                    echo "Slack notification failed"
+                    echo "Notification failed: ${e.message}"
                 }
             }
         }
