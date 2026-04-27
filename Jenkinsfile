@@ -222,6 +222,40 @@ pipeline {
                 }
             }
         }
+
+        stage('17. Monitoring Setup') {
+            steps {
+                script {
+                    try {
+                        echo "Configuring Monitoring Stack..."
+                        sh '''
+                            helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+                            helm repo update
+                            helm upgrade --install monitoring prometheus-community/kube-prometheus-stack \
+                                --namespace monitoring --create-namespace
+                        '''
+                    } catch (Exception e) {
+                        echo "Monitoring setup failed: ${e.message}"
+                    }
+                }
+            }
+        }
+
+        stage('18. Apply Monitoring Configs') {
+            steps {
+                script {
+                    try {
+                        echo "Applying Grafana Dashboards and Prometheus Rules..."
+                        sh '''
+                            kubectl apply -f helm/grafana-dashboards.yaml -n monitoring
+                            kubectl apply -f helm/prometheus-rules.yaml -n monitoring
+                        '''
+                    } catch (Exception e) {
+                        echo "Failed to apply monitoring configs: ${e.message}"
+                    }
+                }
+            }
+        }
     }
 
     post {
